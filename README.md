@@ -1,0 +1,50 @@
+# ChiefDownloadOfficer 官方网站
+
+本仓库是 ChiefDownloadOfficer（首席下载官）官方网站 <https://chiefdownloadofficer.pointers-box.cc.cd/> 的源代码。网站负责发布平台公告、客户端下载入口与使用说明。
+
+## 站点内容
+
+- **首页 / 动态**：平台公告与日常动态
+- **博客**：版本发布与更新记录（暂无文章，待正式版本发布后补充）
+- **下载**：Windows（x64）与浏览器插件下载入口（GitHub；网盘渠道待补充）
+- **项目**：ChiefDownloadOfficer 客户端项目介绍
+- **关于**：应用介绍与社区入口
+
+## 技术栈
+
+- Astro 静态站点，构建产物为纯静态文件
+- Svelte 5 交互组件 + Tailwind CSS
+- 站内搜索由 Pagefind 在构建期生成索引
+
+## 本地运行
+
+环境要求：Node.js ≥ 22、pnpm 11
+
+```bash
+pnpm install
+pnpm dev      # 开发预览，默认 http://localhost:4321
+pnpm build    # 构建到 dist/
+pnpm preview  # 预览构建产物
+```
+
+## 内容维护
+
+- **文章**：`src/content/posts/*.md`，`pinned: true` 置顶；也可用 `pnpm new-post` 创建
+- **动态**：`src/content/dynamic/*.md`；也可用 `pnpm new-dynamic` 创建
+- **项目**：`src/content/projects/*.md`
+- **站点配置**：`src/config/` 下按页面拆分——站点信息 `siteConfig.ts`、导航 `navBarConfig.ts`、侧边栏 `sidebarConfig.ts`、公告 `announcementConfig.ts`、壁纸 `backgroundWallpaper.ts`、音乐 `musicConfig.ts`
+- **图片与静态资源**：`public/`
+
+## 部署
+
+`pnpm build` 生成 `dist/` 纯静态目录，推送到仓库后由托管平台自动构建部署（CI 依赖仓内 `pnpm-lock.yaml` 走 pnpm，勿删）。
+
+## 相关链接
+
+- 官网：https://chiefdownloadofficer.pointers-box.cc.cd
+- 客户端仓库：https://github.com/PointersMZX/chiefdownloadofficer
+- 社区 QQ 群：https://qm.qq.com/q/DGf5XI9jgW
+
+## 版权
+
+Copyright © 2026 ChiefDownloadOfficer All Rights Reserved
